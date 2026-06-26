@@ -29,7 +29,7 @@ BACKUP_URL = f"postgresql://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME
 # -----------------------------------------------------------------------------
 # --- Scraper config ---
 # -----------------------------------------------------------------------------
-START_URL = os.getenv("START_URL", "https://auto.ria.com/uk/car/used")
+START_URL = os.getenv("START_URL", "https://auto.ria.com/uk/car/used?page=1")
 SCRAPER_RUN_TIME = os.getenv("SCRAPER_RUN_TIME", "12:00")
 BACKUP_RUN_TIME = os.getenv("BACKUP_RUN_TIME", "23:00")
 USER_AGENT = os.getenv("USER_AGENT", "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36")

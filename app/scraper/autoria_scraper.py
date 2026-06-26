@@ -50,6 +50,7 @@ class AutoRiaScraper:
         self._pagination_urls = []
 
         logger.info("AutoRiaScraper with async Playwright initialized")
+        logger.info(f"Start page == {self.start_url}.")
         if self.full_update:
             logger.info("Full update mode is enabled.")
 
@@ -661,6 +662,7 @@ class AutoRiaScraper:
             # --- Process start page ---
             # -----------------------------------------------------------------
             start_page_cars = await self._process_start_page()
+            logger.info("Start page = {start_page_cars}.")
             cars_saved += start_page_cars
             pages_processed += 1
 
@@ -709,6 +711,7 @@ class AutoRiaScraper:
         # --- Fetch start page ---
         # ---------------------------------------------------------------------
         soup = await self.fetch_page(self.start_url)
+        logger.info(f"Fetched start page: {self.start_url}")
         if not soup:
             logger.info("Could not fetch the start page")
             return 0

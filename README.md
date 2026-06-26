@@ -1,4 +1,5 @@
 # AutoRIA Scraper
+Origin here - https://github.com/vaskinb/autoria-scraper
 
 Скрапер для збору даних про автомобілі з сайту [AUTO.RIA](https://auto.ria.com/uk/car/used).
 
@@ -104,12 +105,27 @@ LOG_ROTATION="500 MB"
 ### 3: Запуск через Docker Compose
 
 ```bash
+docker-compose build app
 docker-compose up -d
 ```
 
 Це запустить два сервіси:
 - `app`: Скрапер AUTO.RIA
 - `db`: База даних PostgreSQL
+
+4. Make sure you rebuilt (Якщо трабли)
+
+If you changed the Dockerfile, simply running docker-compose up is not enough.
+
+Run:
+
+docker-compose down
+docker-compose build --no-cache app
+docker-compose up -d
+
+check env
+docker-compose exec app printenv YOUR_VARIABLE
+'docker-compose exec app printenv START_URL'
 
 ### Запуск повного оновлення бази
 Оновлює дані про всі автомобілі, навіть якщо вони вже є в базі
